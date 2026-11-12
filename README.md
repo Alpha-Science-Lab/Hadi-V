@@ -26,6 +26,7 @@ Through this effort, we aim to honor his legacy by embedding his name within a p
 ## • Core Specifications
 
 * RV32I_Zicsr compliant core
+* Optional RV32M multiply/divide extension (build with `M_EXT=1`)
 * Machine-mode support
 * 5-stage scalar pipeline architecture
 * Dynamic branch prediction
@@ -94,6 +95,16 @@ This will:
 * Compile the program
 * Generate memory initialization files
 * Run the simulation using Verilator
+
+#### ▶️ Whole Regression
+
+```bash
+make test-all
+```
+
+Runs every assembly test (the multiply/divide tests with `M_EXT=1`) and every SystemVerilog testbench in private build directories. It exits non-zero if any test does not report "All tests passed".
+
+To run one multiply/divide test by hand, use a separate build directory so the simulator is rebuilt with the extension: `make M_EXT=1 BUILD_DIR=build_mext test/asm/mext`.
 
 ---
 

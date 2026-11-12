@@ -86,6 +86,7 @@ help:
 	@echo "  help        Prints this help message"
 	@echo "  clean       Deletes build artifacts"
 	@echo "  test/...    Builds and runs the specified test"
+	@echo "  test-all    Runs every self-checking test and fails if any does not pass"
 	@echo "  show        Show the waveform of the most recently run test (if available)"
 # 	@echo "  bootloader  Build the bootloader"
 	@echo "  synthesis   Synthesize the MCU using Vivado"
@@ -98,6 +99,14 @@ help:
 .PHONY: clean
 clean::
 	rm -rf $(BUILD_DIR)
+
+################################################################################
+#                                  Regression                                  #
+################################################################################
+
+.PHONY: test-all
+test-all:
+	@ ./run_tests.sh
 
 ################################################################################
 #                                   Synthesis                                  #
